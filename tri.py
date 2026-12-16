@@ -101,7 +101,9 @@ def fenetre(dossier: Path):
 
     FOND, CARTE, TEXTE, GRIS, VERT, ROUGE = "#16181d", "#20232a", "#e6e8ec", "#8b919c", "#3ecf8e", "#ef5f5f"
     racine = tk.Tk()
-    racine.title("Tri des téléchargements")
+    racine.title("Tiroir")
+    try: racine.iconbitmap(__import__("os").path.join(getattr(__import__("sys"), "_MEIPASS", __import__("os").path.dirname(__import__("os").path.abspath(__file__))), "icone.ico"))
+    except Exception: pass
     racine.geometry("680x440")
     racine.minsize(600, 300)
     racine.configure(bg=FOND)
@@ -109,7 +111,7 @@ def fenetre(dossier: Path):
 
     haut = tk.Frame(racine, bg=FOND)
     haut.pack(fill="x", padx=20, pady=(18, 8))
-    tk.Label(haut, text="Tri des téléchargements", bg=FOND, fg=TEXTE, font=("Segoe UI Semibold", 15)).pack(anchor="w")
+    tk.Label(haut, text="Tiroir", bg=FOND, fg=TEXTE, font=("Segoe UI Semibold", 15)).pack(anchor="w")
     tk.Label(haut, text=str(dossier), bg=FOND, fg=GRIS, font=police).pack(anchor="w")
 
     barre = tk.Frame(racine, bg=FOND)
@@ -206,11 +208,11 @@ if __name__ == "__main__":
         regles, _ = charger()
     except (OSError, ValueError, KeyError, AttributeError) as e:  # regles.json absent ou mal écrit : le dire au lieu de rien afficher
         import tkinter.messagebox
-        tkinter.messagebox.showerror("Tri des téléchargements", f"regles.json illisible :\n{CONFIG}\n\n{e}")
+        tkinter.messagebox.showerror("Tiroir", f"regles.json illisible :\n{CONFIG}\n\n{e}")
         sys.exit(1)
     chemin = Path(sys.argv[1] if len(sys.argv) > 1 else os.path.expandvars(regles["dossier"]))
     if not chemin.is_dir():
         import tkinter.messagebox
-        tkinter.messagebox.showerror("Tri des téléchargements", f"Dossier introuvable :\n{chemin}\n\nVérifie \"dossier\" dans regles.json.")
+        tkinter.messagebox.showerror("Tiroir", f"Dossier introuvable :\n{chemin}\n\nVérifie \"dossier\" dans regles.json.")
         sys.exit(1)
     fenetre(chemin)

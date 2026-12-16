@@ -1,4 +1,6 @@
-# TriTelechargements
+<img src="logo.png" alt="" width="96">
+
+# Tiroir
 
 Surveille le dossier Téléchargements et range chaque **nouveau** fichier dans un sous-dossier selon son extension (Images, Documents, Vidéos, Musique, Archives, Installateurs).
 
